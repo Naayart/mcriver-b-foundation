@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Donate | McRiver B Foundation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: { primary: "#154A8A", accent: "#F4C300" },
+            fontFamily: { sans: ["Inter", "system-ui"] },
+          },
+        },
+      };
+    </script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
+      body {
+        font-family: "Inter", sans-serif;
+      }
+      .container-custom {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+      @media (max-width: 768px) {
+        .container-custom {
+          padding: 0 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 text-gray-800">
+    <header class="bg-white border-b border-gray-100 sticky top-0 z-50">
+      <div class="container-custom py-5 flex justify-between items-center">
+        <div class="flex items-center gap-3">
+          <img
+            src="images/mcriver-logo.jpeg"
+            class="h-12 w-12 object-contain"
+            alt="Logo"
+          />
+          <div>
+            <h1 class="font-bold text-xl text-blue-900">
+              McRiver B <span class="text-accent">Foundation</span>
+            </h1>
+            <p class="text-xs text-slate-500">Compassion In Action</p>
+          </div>
+        </div>
+        <nav class="hidden md:flex items-center space-x-8">
+          <a
+            href="index.html"
+            class="text-gray-700 hover:text-primary font-medium"
+            >Home</a
+          ><a
+            href="about.html"
+            class="text-gray-700 hover:text-primary font-medium"
+            >About</a
+          ><a
+            href="programs.html"
+            class="text-gray-700 hover:text-primary font-medium"
+            >Programs</a
+          ><a
+            href="impact.html"
+            class="text-gray-700 hover:text-primary font-medium"
+            >Impact</a
+          ><a
+            href="get-involved.html"
+            class="text-gray-700 hover:text-primary font-medium"
+            >Get Involved</a
+          ><a
+            href="contact.html"
+            class="text-gray-700 hover:text-primary font-medium"
+            >Contact</a
+          ><a
+            href="donate.html"
+            class="bg-primary text-white px-5 py-2 rounded-full font-semibold hover:bg-primary/90"
+            >Donate</a
+          >
+        </nav>
+        <button id="menuBtn" class="md:hidden text-2xl text-primary">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+      <div
+        id="mobileMenu"
+        class="hidden md:hidden bg-white border-t px-6 py-4 flex flex-col space-y-4"
+      >
+        <a href="index.html">Home</a><a href="about.html">About</a
+        ><a href="programs.html">Programs</a><a href="impact.html">Impact</a
+        ><a href="get-involved.html">Get Involved</a
+        ><a href="contact.html">Contact</a
+        ><a
+          href="donate.html"
+          class="bg-primary text-white px-4 py-2 rounded-full text-center"
+          >Donate</a
+        >
+      </div>
+    </header>
+
+    <main>
+      <section class="bg-white py-16 md:py-24">
+        <div class="max-w-4xl mx-auto px-6">
+          <div class="text-center mb-10">
+            <h1 class="text-4xl md:text-5xl font-bold text-primary">
+              Make a Donation
+            </h1>
+            <p class="text-gray-600 text-lg mt-3">
+              Your generosity changes lives. Support our mission with a secure
+              online gift.
+            </p>
+          </div>
+          <div
+            class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden"
+          >
+            <div class="p-8">
+              <div
+                class="flex flex-wrap gap-3 justify-center mb-6"
+                id="amountPresets"
+              >
+                <span
+                  data-amount="50"
+                  class="bg-gray-100 px-6 py-2 rounded-full cursor-pointer hover:bg-primary hover:text-white transition"
+                  >₵50</span
+                ><span
+                  data-amount="100"
+                  class="bg-gray-100 px-6 py-2 rounded-full cursor-pointer hover:bg-primary hover:text-white transition"
+                  >₵100</span
+                ><span
+                  data-amount="250"
+                  class="bg-gray-100 px-6 py-2 rounded-full cursor-pointer hover:bg-primary hover:text-white transition"
+                  >₵250</span
+                ><span
+                  data-amount="500"
+                  class="bg-primary text-white px-6 py-2 rounded-full cursor-pointer"
+                  >₵500</span
+                ><span
+                  data-amount="1000"
+                  class="bg-gray-100 px-6 py-2 rounded-full cursor-pointer hover:bg-primary hover:text-white transition"
+                  >₵1000</span
+                >
+              </div>
+              <div class="mb-5">
+                <label class="block font-semibold text-gray-700 mb-2"
+                  >Custom Amount (GHS)</label
+                ><input
+                  type="number"
+                  id="customAmount"
+                  class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary"
+                  placeholder="Enter amount"
+                />
+              </div>
+              <div class="mb-5">
+                <label class="block font-semibold text-gray-700 mb-2"
+                  >Full Name</label
+                ><input
+                  type="text"
+                  id="donorName"
+                  class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary"
+                />
+              </div>
+              <div class="mb-5">
+                <label class="block font-semibold text-gray-700 mb-2"
+                  >Email (for receipt)</label
+                ><input
+                  type="email"
+                  id="donorEmail"
+                  class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary"
+                />
+              </div>
+              <div class="mb-6">
+                <label class="block font-semibold text-gray-700 mb-2"
+                  >Phone (optional)</label
+                ><input
+                  type="tel"
+                  id="donorPhone"
+                  class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary"
+                />
+              </div>
+              <button
+                id="paystackBtn"
+                class="w-full bg-primary text-white py-3 rounded-xl font-bold text-lg hover:bg-primary/90 transition"
+              >
+                <i class="fas fa-lock mr-2"></i> Donate with Paystack
+              </button>
+            </div>
+            <div class="bg-gray-50 p-6 border-t border-gray-100">
+              <h3 class="font-bold text-primary text-lg mb-3">
+                Bank Transfer / Mobile Money
+              </h3>
+              <p class="text-sm text-gray-700">
+                <strong>Bank:</strong> GCB Bank – McRiver B Foundation<br />Account:
+                1441 1234 5678
+              </p>
+              <p class="text-sm text-gray-700 mt-2">
+                <strong>MoMo (MTN/Vodafone):</strong> 0244 634 534 (D.K Boateng)
+              </p>
+              <p class="text-xs text-gray-500 mt-3">
+                After transfer, please email receipt to
+                mcriverbfoundation@gmail.com for official acknowledgment.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+<footer class="bg-gray-900 text-gray-300 pt-16 pb-8">
+  <div class="container-custom">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+      <div>
+        <h3 class="text-white text-lg font-bold mb-4">McRiver Foundation</h3>
+        <p class="text-sm">Compassion in Action. Transforming lives since 2024.</p>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-4">Contact</h4>
+        <p class="text-sm"><i class="fas fa-phone-alt mr-2 w-5"></i>030 252 3898</p>
+        <p class="text-sm mt-1"><i class="fas fa-phone-alt mr-2 w-5"></i>0244 634 534</p>
+        <p class="text-sm mt-1"><i class="fas fa-envelope mr-2 w-5"></i>mcriverbfoundation@gmail.com</p>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-4">Quick Links</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="about.html" class="hover:text-white transition">About Us</a></li>
+          <li><a href="programs.html" class="hover:text-white transition">Programs</a></li>
+          <li><a href="impact.html" class="hover:text-white transition">Impact</a></li>
+          <li><a href="contact.html" class="hover:text-white transition">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-4">Follow Us</h4>
+        <div class="flex space-x-4">
+          <a href="#" class="bg-gray-800 w-10 h-10 rounded-full flex items-center justify-center hover:bg-accent hover:text-gray-900 transition"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="bg-gray-800 w-10 h-10 rounded-full flex items-center justify-center hover:bg-accent hover:text-gray-900 transition"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="bg-gray-800 w-10 h-10 rounded-full flex items-center justify-center hover:bg-accent hover:text-gray-900 transition"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="bg-gray-800 w-10 h-10 rounded-full flex items-center justify-center hover:bg-accent hover:text-gray-900 transition"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-gray-800 mt-12 pt-8 text-center text-sm text-gray-500">
+      © 2025 McRiver Foundation — Compassion in Action. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+    <script>
+      const presets = document.querySelectorAll("#amountPresets span");
+      const customInput = document.getElementById("customAmount");
+      let selectedAmount = 500;
+      presets.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          presets.forEach((p) =>
+            p.classList.remove("bg-primary", "text-white"),
+          );
+          btn.classList.add("bg-primary", "text-white");
+          selectedAmount = parseInt(btn.getAttribute("data-amount"));
+          customInput.value = "";
+        });
+      });
+      customInput.addEventListener("input", () => {
+        presets.forEach((p) => p.classList.remove("bg-primary", "text-white"));
+        selectedAmount = parseFloat(customInput.value) || 0;
+      });
+      document.getElementById("paystackBtn").addEventListener("click", () => {
+        let amount = selectedAmount;
+        if (customInput.value && parseFloat(customInput.value) > 0)
+          amount = parseFloat(customInput.value);
+        if (!amount || amount < 10) {
+          alert("Minimum donation is ₵10");
+          return;
+        }
+        const email = document.getElementById("donorEmail").value.trim();
+        if (!email) {
+          alert("Please enter your email");
+          return;
+        }
+        const name = document.getElementById("donorName").value;
+        const phone = document.getElementById("donorPhone").value;
+        const paystackKey = "pk_test_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"; // 🔁 Replace with your live Paystack public key
+        const handler = PaystackPop.setup({
+          key: paystackKey,
+          email: email,
+          amount: Math.round(amount * 100),
+          currency: "GHS",
+          metadata: {
+            custom_fields: [
+              { display_name: "Donor Name", value: name },
+              { display_name: "Phone", value: phone },
+            ],
+          },
+          callback: (resp) => {
+            alert(
+              `Donation successful! Reference: ${resp.reference}. Thank you!`,
+            );
+          },
+          onClose: () => {
+            alert("Transaction cancelled.");
+          },
+        });
+        handler.openIframe();
+      });
+      const btn = document.getElementById("menuBtn"),
+        menu = document.getElementById("mobileMenu");
+      btn &&
+        btn.addEventListener("click", () => menu.classList.toggle("hidden"));
+    </script>
+  </body>
+</html>
